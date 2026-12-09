@@ -11,7 +11,10 @@ export const profile = {
 };
 
 export const experience = [
-  { company: "Super Storefront", role: "Software Engineering Intern", period: "2026", description: "Worked on landing page improvements and localisation for a multi-merchant e-commerce platform." },
-  { company: "INSOMENIA", role: "Frontend Engineer", period: "2021–2023", description: "Built client products and led project delivery and client communication." },
-  { company: "AINE", role: "UX/UI Designer", period: "2019–2020", description: "Worked across product design, branding and early startup operations." },
+  {
+    company: "Example Company",
+    role: "Example Role",
+    period: "2025",
+    description: "Example description of responsibilities and outcomes.",
+  },
 ];
