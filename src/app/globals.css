@@ -1,7 +1,7 @@
 /* Minimal structure only; visual design can be developed later. */
-:root { color-scheme: light; --text: #202020; --muted: #656565; --line: #dedede; }
+:root { color-scheme: light; --text: #202020; --muted: #656565; --line: #dedede; --surface: #fafafa; }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 2rem; }
+html { scroll-padding-top: 2rem; scroll-behavior: smooth; }
 body { margin: 0; color: var(--text); background: #fff; font-family: Arial, Helvetica, sans-serif; line-height: 1.65; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: 2px; }
@@ -10,24 +10,54 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 24px; border-bottom: 1px solid var(--line); }
 .name { font-weight: 700; text-decoration: none; }
 nav, .links { display: flex; flex-wrap: wrap; gap: 20px; }
-section { padding-block: 40px; }
-.hero { padding-block: 80px; max-width: 760px; }
-h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.12; letter-spacing: -.04em; margin: 16px 0 24px; }
-h2 { font-size: 1.65rem; line-height: 1.25; }
+section { padding-block: 36px; }
+.hero { padding-block: 48px 16px; max-width: 760px; }
+.featured-section { padding-top: 20px; max-width: 760px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.12; letter-spacing: -.04em; margin: 12px 0 18px; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 0; }
 h3 { font-size: 1.15rem; line-height: 1.4; }
-.intro { font-size: 1.2rem; }
+h4 { font-size: 1rem; line-height: 1.4; margin: 0 0 8px; }
+.intro { font-size: 1.15rem; margin-bottom: 0; }
 .eyebrow, .muted, .site-footer { color: var(--muted); }
-.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 20px; }
-.project-card { border: 1px solid var(--line); padding: 24px; }
-.project-card h3 { margin-top: 0; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
-.tags li { background: #f1f1f1; padding: 3px 9px; font-size: .8rem; }
-.experience { padding-block: 16px; border-bottom: 1px solid var(--line); }
-.experience h3, .experience .muted { margin: 0; }
+.small-note { font-size: .875rem; }
+.featured-list { display: grid; gap: 16px; }
+.side-list { display: grid; }
+.side-item { padding-block: 16px; border-bottom: 1px solid var(--line); }
+.side-item:first-child { border-top: 1px solid var(--line); }
+.side-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
+.side-item h3 { margin: 0; font-size: 1.05rem; }
+.side-item p { margin: 0 0 6px; }
+.side-item p:last-child { margin-bottom: 0; }
+.project-card { border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; }
+.project-card h3 { margin: 0 0 8px; }
+.project-card p { margin: 0 0 8px; }
+.card-cta { margin-top: auto; padding-top: 8px; }
 .site-footer { margin-top: 40px; padding-block: 28px; border-top: 1px solid var(--line); font-size: .875rem; }
-.case-study { max-width: 760px; padding-top: 40px; }
-.case-header { padding-top: 32px; }
-.case-study section { padding-block: 20px; }
-.case-study li { margin-bottom: 10px; }
+.case-study { max-width: 760px; }
+.case-studies-divider { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.case-studies-divider span { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.case-section { border-top: 1px solid var(--line); padding-block: 48px; }
+.case-studies-divider + .case-section { border-top: none; padding-top: 24px; }
+.case-header { margin-bottom: 24px; }
+.case-header h2 { margin-bottom: 8px; }
+.case-header .muted { margin: 0; }
+.case-block { padding-block: 16px; }
+.case-block h3 { margin: 0 0 12px; }
+.case-block ul { padding-left: 20px; }
+.case-block li { margin-bottom: 8px; }
+.decision-item { margin-top: 20px; }
+.decision-item p { margin: 0 0 10px; }
+.case-table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 12px 0 16px; }
+.case-table th, .case-table td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+.case-table th { background: var(--surface); font-weight: 700; }
+.flow-diagram { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; font-size: .85rem; line-height: 1.5; overflow-x: auto; margin: 12px 0; }
+.visual-placeholder { margin-top: 14px; padding: 16px 20px; border: 1px dashed #bdbdbd; background: var(--surface); color: var(--muted); font-size: .9rem; }
+.case-visual { margin: 16px 0 0; }
+.case-visual img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.case-visual figcaption { margin-top: 8px; }
+.ph { background: #fff3b0; padding: 0 4px; }
+.contact-section { border-top: 1px solid var(--line); }
+.contact-list { padding-left: 20px; }
+.contact-list li { margin-bottom: 6px; }
 .skip-link { position: absolute; top: -100px; left: 20px; background: #fff; padding: 12px; }
 .skip-link:focus { top: 12px; }
