@@ -1,5 +1,6 @@
 import { Dost11Section } from "@/components/Dost11Section";
 import { ScanScamSection } from "@/components/ScanScamSection";
+import { ShowNote } from "@/components/ShowNote";
 import { profile } from "@/content/profile";
 import { featuredProjects, sideProjects } from "@/content/projects";
 
@@ -31,33 +32,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="side" className="featured-section" aria-labelledby="side-title">
-        <h2 id="side-title">Side work</h2>
+      <section className="featured-section" aria-labelledby="side-summary-title">
+        <h2 id="side-summary-title">Side work</h2>
         <div className="side-list">
           {sideProjects.map(project => (
             <article className="side-item" key={project.id}>
               <div className="side-item-head">
-                <h3>{project.title}</h3>
-                {project.links.length > 0 ? (
-                  <div className="links small-note">
-                    {project.links.map(link => (
-                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                        {link.label} →
-                      </a>
-                    ))}
-                  </div>
-                ) : (
-                  project.placeholderLink && (
-                    <span className="small-note">
-                      <span className="ph">{project.placeholderLink}</span>
-                    </span>
-                  )
-                )}
+                <h3>
+                  <a href={`#${project.id}`}>{project.title}</a>
+                </h3>
+                <a href={`#${project.id}`} className="small-note">
+                  Details ↓
+                </a>
               </div>
-              <p>{project.summary}</p>
-              {project.technologies.length > 0 && (
-                <p className="muted small-note">{project.technologies.join(" · ")}</p>
-              )}
+              <p>{project.shortSummary}</p>
             </article>
           ))}
         </div>
@@ -69,6 +57,36 @@ export default function Home() {
 
       <Dost11Section />
       <ScanScamSection />
+
+      <section id="side" className="case-study case-section" aria-labelledby="side-title">
+        <header className="case-header">
+          <h2 id="side-title">Side work</h2>
+        </header>
+        <div className="side-detail-list">
+          {sideProjects.map(project => (
+            <article id={project.id} className="side-detail" key={project.id}>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
+              <p className="muted small-note">
+                {project.technologies.join(" · ")} ·{" "}
+                {project.links.length > 0 ? (
+                  project.links.map((link, index) => (
+                    <span key={link.href}>
+                      {index > 0 && " · "}
+                      <a href={link.href} target="_blank" rel="noopener noreferrer">
+                        {link.label} →
+                      </a>
+                    </span>
+                  ))
+                ) : (
+                  <span className="ph">{project.placeholderLink}</span>
+                )}
+              </p>
+              {project.visualNote && <ShowNote>{project.visualNote}</ShowNote>}
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section id="contact" className="contact-section" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>

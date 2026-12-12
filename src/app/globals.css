@@ -26,8 +26,10 @@ h4 { font-size: 1rem; line-height: 1.4; margin: 0 0 8px; }
 .side-item:first-child { border-top: 1px solid var(--line); }
 .side-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
 .side-item h3 { margin: 0; font-size: 1.05rem; }
-.side-item p { margin: 0 0 6px; }
-.side-item p:last-child { margin-bottom: 0; }
+.side-item p { margin: 0; }
+.side-detail-list { display: grid; gap: 28px; }
+.side-detail h3 { margin: 0 0 8px; }
+.side-detail p { margin: 0 0 8px; }
 .project-card { border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; }
 .project-card h3 { margin: 0 0 8px; }
 .project-card p { margin: 0 0 8px; }
