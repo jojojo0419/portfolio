@@ -352,6 +352,7 @@ export function HeroSection() {
     });
 
     const placeIx = () => {
+      const remScale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
       const R = intro.getBoundingClientRect();
       ixSvg.setAttribute("width", String(R.width));
       ixSvg.setAttribute("height", String(R.height));
@@ -361,8 +362,8 @@ export function HeroSection() {
         const r = a.getBoundingClientRect();
         const x = r.left - R.left + r.width * c.fx;
         const y = r.top - R.top + r.height * c.fy;
-        const lx = c.side === "r" ? r.right - R.left + c.off : r.left - R.left - c.off;
-        const ly = y + c.dy;
+        const lx = c.side === "r" ? r.right - R.left + c.off * remScale : r.left - R.left - c.off * remScale;
+        const ly = y + c.dy * remScale;
         c.d.style.left = `${x}px`;
         c.d.style.top = `${y}px`;
         c.l.style.left = `${lx}px`;
@@ -375,7 +376,7 @@ export function HeroSection() {
         const R2 = intro.getBoundingClientRect();
         const x = r.left - R2.left + r.width * c.fx;
         const y = r.top - R2.top + r.height * c.fy;
-        const ly = y + c.dy;
+        const ly = y + c.dy * remScale;
         const lr = c.l.getBoundingClientRect();
         const L = lr.left - R2.left;
         const Rt = lr.right - R2.left;
@@ -384,7 +385,7 @@ export function HeroSection() {
         const dir = edge > x ? 1 : -1;
         const run = Math.abs(edge - x);
         const dy = Math.abs(ly - y);
-        const leg = Math.min(dy, Math.max(0, run - 13));
+        const leg = Math.min(dy, Math.max(0, run - 13 * remScale));
         const bx = x + dir * leg;
         const by = y + Math.sign(ly - y) * leg;
         c.pl.setAttribute(
@@ -436,9 +437,10 @@ export function HeroSection() {
       let oy = 0;
       let raf = 0;
       let city = -1;
-      const STEP = 4.5;
-      const R0 = 0.32;
-      const REACH = 104;
+      let remScale = 1;
+      let step = 4.5;
+      let r0 = 0.32;
+      let reach = 104;
 
       const seoulShift = 0.075;
       const paintSkyline = (which: number) => {
@@ -930,16 +932,16 @@ export function HeroSection() {
         const off: typeof pts = [];
         for (const p of pts) {
           const d = Math.hypot(p.x - mx, p.y - my);
-          const k = d < REACH ? 1 - d / REACH : 0;
+          const k = d < reach ? 1 - d / reach : 0;
           const e = k * k * (3 - 2 * k);
-          const rate = still ? 1 : 0.06 + 0.3 * Math.exp(-Math.hypot(p.x - ox, p.y - oy) / 380);
+          const rate = still ? 1 : 0.06 + 0.3 * Math.exp(-Math.hypot(p.x - ox, p.y - oy) / (380 * remScale));
           for (let c = 0; c < 2; c++) {
             const t = c === city ? 1 : 0;
             p.w[c] += (t - p.w[c]) * rate;
             if (Math.abs(t - p.w[c]) > 0.01) moving = true;
           }
           const s = p.s[0] * p.w[0] + p.s[1] * p.w[1];
-          const t = (R0 + s * 1.05 + e * (0.4 + s * 0.65)) * p.edge;
+          const t = (r0 + (s * 1.05 + e * (0.4 + s * 0.65)) * remScale) * p.edge;
           p.r += (t - p.r) * (still ? 1 : 0.14);
           if (Math.abs(t - p.r) > 0.02) moving = true;
           (s > 0.05 ? on : off).push(p);
@@ -965,6 +967,10 @@ export function HeroSection() {
 
       const buildSkyline = () => {
         dpr = Math.min(2, window.devicePixelRatio || 1);
+        remScale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+        step = 4.5 * remScale;
+        r0 = 0.32 * remScale;
+        reach = 104 * remScale;
         contentW = intro.clientWidth;
         W = cv.clientWidth || contentW;
         H = cv.clientHeight || intro.clientHeight;
@@ -974,8 +980,8 @@ export function HeroSection() {
         cv.height = H * dpr;
         const A = [paintSkyline(0), paintSkyline(1)];
         pts = [];
-        for (let y = STEP / 2, row = 0; y < H; y += STEP * 0.866, row++) {
-          for (let x = (row % 2 ? STEP / 2 : 0) + STEP / 2; x < W; x += STEP) {
+        for (let y = step / 2, row = 0; y < H; y += step * 0.866, row++) {
+          for (let x = (row % 2 ? step / 2 : 0) + step / 2; x < W; x += step) {
             const i = ((y | 0) * W + (x | 0)) * 4 + 3;
             const u = (x - offsetX) / contentW;
             const su = u - seoulShift;
@@ -991,7 +997,7 @@ export function HeroSection() {
               y,
               s: [((A[0][i] || 0) / 255) * fl, ((A[1][i] || 0) / 255) * fr],
               w: [0, 0],
-              r: R0 * edge,
+              r: r0 * edge,
               edge,
             });
           }
