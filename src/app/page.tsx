@@ -1,5 +1,5 @@
 import { ContactSection } from "@/components/ContactSection";
-import { Dost11Section } from "@/components/Dost11Section";
+import { Dost11DesignSystemSection } from "@/components/Dost11DesignSystemSection";
 import { HeroSection } from "@/components/HeroSection";
 import { InteractiveEffects } from "@/components/InteractiveEffects";
 import { ScanScamSection } from "@/components/ScanScamSection";
@@ -28,13 +28,14 @@ export default function Home() {
 
         <div className="also">
           <h2 className="flbl">Contributions</h2>
-          {sideProjects.map(project => (
-            <a className="crow2" href={`#${project.id}`} key={project.title}>
-              <span className="ct">
-                <b>{project.title}</b>
-                <span>{project.shortSummary}</span>
+          {sideProjects.filter(project => !project.hidden).map(project => (
+            <a className="fcard sm" href={`#${project.id}`} key={project.id}>
+              <span className="fbody">
+                <span className="num">{project.kind}</span>
+                <b className="ftitle">{project.title}</b>
+                <span className="fsum">{project.shortSummary}</span>
               </span>
-              <span className="dt">
+              <span className="go down">
                 <u>Details</u> <i>↓</i>
               </span>
             </a>
@@ -42,7 +43,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Dost11Section />
+      <Dost11DesignSystemSection />
       <ScanScamSection />
       <SideSection />
       <ContactSection />

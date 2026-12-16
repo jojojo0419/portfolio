@@ -1,23 +1,18 @@
+import Link from "next/link";
+
 export function ScanScamSection() {
   return (
     <section className="sec" id="scanscam" aria-labelledby="scanscam-title">
       <div className="phead">
-        <p className="num">Project 02</p>
+        <p className="num">Project 02 · ML Architecture</p>
         <h2 className="big" id="scanscam-title">
           ScanScam · Real-Time Scam Detection Architecture
         </h2>
         <ul className="tags">
-          <li>Capstone with an industry client</li>
-          <li>Team lead, 4 people</li>
-          <li>
-            <span className="ph">[Client]</span>
-          </li>
-          <li>
-            <span className="ph">[Period]</span>
-          </li>
-          <li>
-            <span className="ph">[Stack]</span>
-          </li>
+          <li>Industry client · USYD Capstone</li>
+          <li>ML Team Lead</li>
+          <li>Sep – Oct 2026</li>
+          <li>Python · FastAPI · Kotlin · MiniLM · TypeSafe Jev · OpenAPI</li>
         </ul>
       </div>
 
@@ -28,9 +23,10 @@ export function ScanScamSection() {
           </h3>
           <div>
             <p>
-              During a live phone call, the app has to judge on its own whether the call looks like a scam, and decide
-              when it is worth asking the server for a second opinion. It has to stay fast, and still behave sensibly
-              when the server is slow or unsure.
+              A fast on-device model flags legitimate calls that say &ldquo;bank&rdquo;, &ldquo;OTP&rdquo;, or
+              &ldquo;transfer&rdquo; as scams. Asking a heavier server model on every sentence fixes that, but wastes
+              bandwidth — while checking only once at the start misses scams that talk politely for a minute before
+              asking for money.
             </p>
           </div>
         </div>
@@ -43,127 +39,139 @@ export function ScanScamSection() {
             <table className="who">
               <thead>
                 <tr>
-                  <th>Me</th>
-                  <th>Team</th>
+                  <th>Me (ML Team Lead)</th>
+                  <th>ML, Mobile &amp; Backend Teams</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Designed the 3-tier detection architecture</td>
-                  <td>Data collection</td>
+                  <td>Designed the 3-tier pipeline &amp; escalation policy</td>
+                  <td>Trained Tier 1 LR &amp; Tier 2 MiniLM models</td>
                 </tr>
                 <tr>
-                  <td>Implemented Tier 1 → Tier 2 request → backend alert</td>
-                  <td>Augmenting failure cases</td>
+                  <td>Built the shared evaluator &amp; utterance-replay harness</td>
+                  <td>Curated datasets (mix-v1 / mix-v2) &amp; rules</td>
                 </tr>
                 <tr>
-                  <td>Measured end-to-end latency</td>
-                  <td>Comparing Tier 2 models</td>
+                  <td>Implemented Tier 2 API &amp; PII-masked Tier 3 (Jev)</td>
+                  <td>Ported Tier 1 &amp; Policy Engine to Android</td>
+                </tr>
+                <tr>
+                  <td>Defined OpenAPI contracts &amp; show-first backend sync</td>
+                  <td>Built FastAPI backend, Twilio &amp; Azure staging</td>
                 </tr>
               </tbody>
             </table>
-            <p>
-              <span className="ph">[Lead duties: client meetings, task split, sprint cadence]</span>
+            <p className="note">
+              Android orchestrates everything during the call; Tier 2 and the Backend never talk to each other and never
+              store call transcripts.
             </p>
           </div>
         </div>
 
         <div className="step">
           <h3>
-            <b>03</b>Key decisions &amp; implementation
+            <b>03</b>How it works &amp; comparisons
           </h3>
           <div>
             <ul className="pipe">
-              <li className="new">Tier 1 · on-device</li>
+              <li className="new">Tier 1 · on-device gate</li>
               <li className="ar">→</li>
-              <li className="new">Tier 2 · server verdict</li>
+              <li className="new">Policy · 60s / 30s</li>
               <li className="ar">→</li>
-              <li className="new">Backend alert</li>
+              <li className="new">Tier 2 · MiniLM</li>
+              <li className="ar">→</li>
+              <li className="new">Tier 3 · Jev (masked)</li>
+              <li className="ar">→</li>
+              <li>Show alert → Backend PATCH</li>
             </ul>
-            <p className="hand">filled = the path I built</p>
-            <div className="frame f169 pcw" data-l="Full architecture diagram, my path highlighted">
-              <span className="pco" data-d="28,58" data-l="48,22" data-a="r">
-                the path I built
-              </span>
-              <span className="pco" data-d="84,36" data-l="64,72" data-a="l">
-                timeout → falls back to Tier 1
-              </span>
+
+            <div className="ds-phases">
+              <div className="ds-phase">
+                <span>01 · Tier 1 Gate</span>
+                <b>Never alerts alone</b>
+                <p>Catches wide on-device (0.26 gate + critical rules); negated lines go to server as uncertain.</p>
+              </div>
+              <div className="ds-phase">
+                <span>02 · Escalation</span>
+                <b>60s → 30s after warning</b>
+                <p>Calls Tier 2 on new warning signals or checkpoints; drops stale replies if the call moved on.</p>
+              </div>
+              <div className="ds-phase">
+                <span>03 · Shared Eval</span>
+                <b>One yardstick for 4 models</b>
+                <p>Every candidate writes one 4-column CSV; scored with 10-word call replay on the same splits.</p>
+              </div>
+              <div className="ds-phase">
+                <span>04 · Backend Sync</span>
+                <b>Show first, record second</b>
+                <p>Replaced 5s polling. Phone shows warnings immediately and sends final risk level on hang-up.</p>
+              </div>
             </div>
 
-            <h4>When the app asks the server</h4>
-            <p>
-              Tier 1 handles clear cases on the phone. Only uncertain scores trigger a Tier 2 request, so most of the
-              call never leaves the device and the server isn&apos;t hit continuously.
-            </p>
+            <h4>False-alarm drop: Tier 1 alone vs. 3-Tier pipeline</h4>
             <table>
               <thead>
                 <tr>
-                  <th>Tier 1 score</th>
-                  <th>What happens</th>
+                  <th>Setup (mix-v2 replay)</th>
+                  <th>Scam caught (val / test)</th>
+                  <th>Normal false alerts</th>
+                  <th>Tricky legit (bank / courier)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>
-                    below <span className="ph">[low]</span>
-                  </td>
-                  <td>Keep listening</td>
+                  <td>Tier 1 alone (gate 0.26)</td>
+                  <td>100% / 99.4%</td>
+                  <td>14.5% / 9.0%</td>
+                  <td>27.5% / 14.8%</td>
                 </tr>
                 <tr>
                   <td>
-                    <span className="ph">[low]</span> – <span className="ph">[high]</span>
+                    <strong>3-Tier (Tier 1 + Tier 2 MiniLM)</strong>
                   </td>
                   <td>
-                    Request Tier 2 (at most every <span className="ph">[__ s]</span>, sends{" "}
-                    <span className="ph">[what]</span>)
+                    <strong>97.8% / 93.7%</strong>
                   </td>
-                </tr>
-                <tr>
                   <td>
-                    above <span className="ph">[high]</span>
+                    <strong>0.0% / 1.5%</strong>
                   </td>
-                  <td>Warn the user immediately</td>
+                  <td>
+                    <strong>0.0% / 3.7%</strong>
+                  </td>
                 </tr>
               </tbody>
             </table>
 
-            <h4>When Tier 2 is slow or unsure</h4>
+            <h4>Late-reveal scams vs. server call cost</h4>
             <table>
               <thead>
                 <tr>
-                  <th>Situation</th>
-                  <th>App behaviour</th>
+                  <th>Checkpoint rule (oracle Tier 2)</th>
+                  <th>Delayed-reveal caught (val / test)</th>
+                  <th>Tier 2 calls / benign min</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Responds in time</td>
-                  <td>
-                    <span className="ph">[use server verdict; alert if scam]</span>
-                  </td>
+                  <td>60s flat checkpoints</td>
+                  <td>14/17 · 4/10</td>
+                  <td>0.81 / 0.78</td>
+                </tr>
+                <tr>
+                  <td>30s flat checkpoints</td>
+                  <td>17/17 · 10/10</td>
+                  <td>1.67 (2× server load)</td>
                 </tr>
                 <tr>
                   <td>
-                    No response in <span className="ph">[__ ms]</span>
+                    <strong>60s → 30s after first warning</strong>
                   </td>
                   <td>
-                    <span className="ph">[fall back to Tier 1 / soft warning / retry once]</span>
-                    <span className="rco">
-                      <i />
-                      user is never left unprotected
-                    </span>
+                    <strong>17/17 · 10/10 (100%)</strong>
                   </td>
-                </tr>
-                <tr>
-                  <td>Also uncertain</td>
                   <td>
-                    <span className="ph">[keep monitoring, re-check next chunk]</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>No network</td>
-                  <td>
-                    <span className="ph">[on-device only]</span>
+                    <strong>0.90 / 0.86 (+10% load)</strong>
                   </td>
                 </tr>
               </tbody>
@@ -173,65 +181,37 @@ export function ScanScamSection() {
 
         <div className="step">
           <h3>
-            <b>04</b>What I verified
+            <b>04</b>What we verified
           </h3>
           <div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Stage</th>
-                  <th>Median</th>
-                  <th>p95</th>
-                  <th>n</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Tier 1 on-device</td>
-                  <td>
-                    <span className="ph">__ ms</span>
-                  </td>
-                  <td>
-                    <span className="ph">__ ms</span>
-                  </td>
-                  <td>
-                    <span className="ph">__</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Tier 2 round trip</td>
-                  <td>
-                    <span className="ph">__ ms</span>
-                  </td>
-                  <td>
-                    <span className="ph">__ ms</span>
-                  </td>
-                  <td>
-                    <span className="ph">__</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Detection → alert</td>
-                  <td>
-                    <span className="ph">__ ms</span>
-                  </td>
-                  <td>
-                    <span className="ph">__ ms</span>
-                  </td>
-                  <td>
-                    <span className="ph">__</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <p className="note">
-              Conditions: <span className="ph">[device]</span> · <span className="ph">[Wi-Fi / 4G]</span> ·{" "}
-              <span className="ph">[server region]</span> · <span className="ph">[input length]</span>
-            </p>
-            <p className="note">
-              <span className="ph">[Detection result: metric, test set size and source]</span> ·{" "}
-              <span className="ph">[Client outcome / feedback]</span>
-            </p>
+            <div className="metrics">
+              <div className="m">
+                <b>0.0% / 1.5%</b>
+                <span>benign false alerts (val / test)</span>
+              </div>
+              <div className="m">
+                <b>0.0% / 3.7%</b>
+                <span>tricky legit false alerts (val / test)</span>
+              </div>
+              <div className="m">
+                <b>97.8% / 93.7%</b>
+                <span>scam calls alerted (val / test)</span>
+              </div>
+              <div className="m">
+                <b>13 s</b>
+                <span>median time to alert (replay)</span>
+              </div>
+            </div>
+
+            <div className="ds-case-cta">
+              <div className="ds-case-cta-copy">
+                <b>Want the full architecture &amp; diagrams?</b>
+                <span>System privacy boundary, S1–S9 escalation flowchart, shared evaluator, and latency numbers.</span>
+              </div>
+              <Link href="/work/scanscam" className="ds-case-btn">
+                See diagrams &amp; deep dive <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

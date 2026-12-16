@@ -1078,17 +1078,15 @@ export function HeroSection() {
             </span>
           </div>
           <p className="does">
-            Give me a feature that isn&apos;t fully defined yet. I&apos;ll turn{" "}
+            I&apos;m a UX-minded engineer. Bring me a half-formed feature full of{" "}
             <span className="x" style={{ "--i": 0 } as CSSProperties}>
               &ldquo;something&nbsp;like&hellip;&rdquo;
             </span>{" "}
+            and{" "}
             <span className="x" style={{ "--i": 1 } as CSSProperties}>
               &ldquo;maybe&nbsp;if&hellip;&rdquo;
-            </span>{" "}
-            <span className="x" style={{ "--i": 2 } as CSSProperties}>
-              &ldquo;TBD&rdquo;
-            </span>{" "}
-            it into a clear user flow and concrete system behaviour, then build it end to end.
+            </span>
+            , and I&apos;ll shape it into a clear user flow, then build it all the way through to the backend.
           </p>
           <p className="loc">
             <span className="ttl">{profile.role}</span>
@@ -1276,13 +1274,13 @@ export function HeroSection() {
               <span className="cw" data-city="sydney">
                 Sydney
               </span>
-              , building across full-stack, data and ML.
+              , focused on UX and comfortable across the full stack.
             </p>
             <p>
               Previously shipped products and design systems at startups, with roots in computer science and industrial
               design.
             </p>
-            <p>Most at home turning complex systems into fast, reliable tools that feel simple to use.</p>
+            <p>Turns vague ideas into things people can actually click, and notices when the hover state is missing.</p>
           </aside>
         </div>
       </div>

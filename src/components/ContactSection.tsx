@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import { profile } from "@/content/profile";
 
-const PEN_PATH = "M8 22C6 8 40 3 62 4s34 6 32 17-26 16-50 15S4 30 10 16 52 2 70 5";
-
 export function ContactSection() {
   const [sydneyTime, setSydneyTime] = useState("--:--");
 
@@ -24,19 +22,12 @@ export function ContactSection() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const resumeHref = profile.resumeAvailable
-    ? `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/resume.pdf`
-    : "#contact";
-
   return (
     <section className="sec contact" id="contact" aria-labelledby="contact-title">
       <h2 className="big" id="contact-title">
         Got a fuzzy feature?
       </h2>
-      <p className="sub">
-        Open to software engineering roles in {profile.location}.{" "}
-        <span className="ph">{profile.workRights}</span>
-      </p>
+      <p className="sub">Open to software engineering roles in {profile.location}.</p>
       <nav className="links2c" aria-label="Contact links">
         <a
           className="lk"
@@ -60,9 +51,6 @@ export function ContactSection() {
           </span>
           <span className="lb">
             Email
-            <svg className="pen" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength={100} d={PEN_PATH} />
-            </svg>
           </span>
         </a>
 
@@ -85,9 +73,6 @@ export function ContactSection() {
           </span>
           <span className="lb">
             LinkedIn
-            <svg className="pen" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength={100} d={PEN_PATH} />
-            </svg>
           </span>
         </a>
 
@@ -113,40 +98,6 @@ export function ContactSection() {
           </span>
           <span className="lb">
             GitHub
-            <svg className="pen" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength={100} d={PEN_PATH} />
-            </svg>
-          </span>
-        </a>
-
-        <a
-          className="lk"
-          href={resumeHref}
-          target={profile.resumeAvailable ? "_blank" : undefined}
-          rel={profile.resumeAvailable ? "noopener noreferrer" : undefined}
-          style={{ "--r": "7deg" } as CSSProperties}
-        >
-          <span className="ic">
-            <svg viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden="true">
-              <rect x="2" y="0" width="6" height="12" fill="#151515" />
-              <rect x="8" y="2" width="2" height="10" fill="#151515" />
-              <rect x="8" y="0" width="1" height="1" fill="#151515" />
-              <rect x="9" y="1" width="1" height="1" fill="#151515" />
-              <rect x="3" y="1" width="5" height="10" fill="#fff" />
-              <rect x="8" y="3" width="1" height="8" fill="#fff" />
-              <rect x="7" y="1" width="1" height="2" fill="#e7e3da" />
-              <rect x="8" y="2" width="1" height="1" fill="#e7e3da" />
-              <rect x="4" y="3" width="2" height="1" fill="#cf3a2c" />
-              <rect x="4" y="5" width="4" height="1" fill="#9a9a9a" />
-              <rect x="4" y="7" width="4" height="1" fill="#9a9a9a" />
-              <rect x="4" y="9" width="3" height="1" fill="#9a9a9a" />
-            </svg>
-          </span>
-          <span className="lb">
-            {profile.resumeAvailable ? "Résumé" : "Résumé (soon)"}
-            <svg className="pen" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength={100} d={PEN_PATH} />
-            </svg>
           </span>
         </a>
       </nav>
