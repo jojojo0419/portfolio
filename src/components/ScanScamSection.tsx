@@ -71,7 +71,7 @@ export function ScanScamSection() {
 
         <div className="step">
           <h3>
-            <b>03</b>How it works &amp; comparisons
+            <b>03</b>How it works
           </h3>
           <div>
             <ul className="pipe">
@@ -90,92 +90,24 @@ export function ScanScamSection() {
               <div className="ds-phase">
                 <span>01 · Tier 1 Gate</span>
                 <b>Never alerts alone</b>
-                <p>Catches wide on-device (0.26 gate + critical rules); negated lines go to server as uncertain.</p>
+                <p>Flags suspicious calls on the phone, then asks the server instead of alerting by itself.</p>
               </div>
               <div className="ds-phase">
                 <span>02 · Escalation</span>
                 <b>60s → 30s after warning</b>
-                <p>Calls Tier 2 on new warning signals or checkpoints; drops stale replies if the call moved on.</p>
+                <p>Asks the server again during the call, so a scam that turns later still gets caught.</p>
               </div>
               <div className="ds-phase">
                 <span>03 · Shared Eval</span>
                 <b>One yardstick for 4 models</b>
-                <p>Every candidate writes one 4-column CSV; scored with 10-word call replay on the same splits.</p>
+                <p>Every candidate is scored the same way, by replaying calls as they unfold.</p>
               </div>
               <div className="ds-phase">
                 <span>04 · Backend Sync</span>
                 <b>Show first, record second</b>
-                <p>Replaced 5s polling. Phone shows warnings immediately and sends final risk level on hang-up.</p>
+                <p>The phone shows the warning immediately. The backend only stores the final risk level.</p>
               </div>
             </div>
-
-            <h4>False-alarm drop: Tier 1 alone vs. 3-Tier pipeline</h4>
-            <table>
-              <thead>
-                <tr>
-                  <th>Setup (mix-v2 replay)</th>
-                  <th>Scam caught (val / test)</th>
-                  <th>Normal false alerts</th>
-                  <th>Tricky legit (bank / courier)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Tier 1 alone (gate 0.26)</td>
-                  <td>100% / 99.4%</td>
-                  <td>14.5% / 9.0%</td>
-                  <td>27.5% / 14.8%</td>
-                </tr>
-                <tr>
-                  <td>
-                    <strong>3-Tier (Tier 1 + Tier 2 MiniLM)</strong>
-                  </td>
-                  <td>
-                    <strong>97.8% / 93.7%</strong>
-                  </td>
-                  <td>
-                    <strong>0.0% / 1.5%</strong>
-                  </td>
-                  <td>
-                    <strong>0.0% / 3.7%</strong>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-
-            <h4>Late-reveal scams vs. server call cost</h4>
-            <table>
-              <thead>
-                <tr>
-                  <th>Checkpoint rule (oracle Tier 2)</th>
-                  <th>Delayed-reveal caught (val / test)</th>
-                  <th>Tier 2 calls / benign min</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>60s flat checkpoints</td>
-                  <td>14/17 · 4/10</td>
-                  <td>0.81 / 0.78</td>
-                </tr>
-                <tr>
-                  <td>30s flat checkpoints</td>
-                  <td>17/17 · 10/10</td>
-                  <td>1.67 (2× server load)</td>
-                </tr>
-                <tr>
-                  <td>
-                    <strong>60s → 30s after first warning</strong>
-                  </td>
-                  <td>
-                    <strong>17/17 · 10/10 (100%)</strong>
-                  </td>
-                  <td>
-                    <strong>0.90 / 0.86 (+10% load)</strong>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
 
@@ -205,8 +137,10 @@ export function ScanScamSection() {
 
             <div className="ds-case-cta">
               <div className="ds-case-cta-copy">
-                <b>Want the full architecture &amp; diagrams?</b>
-                <span>System privacy boundary, S1–S9 escalation flowchart, shared evaluator, and latency numbers.</span>
+                <b>Want the comparisons &amp; diagrams?</b>
+                <span>
+                  False-alarm drop, late-reveal checkpoint trade-offs, privacy boundary, and latency numbers.
+                </span>
               </div>
               <Link href="/work/scanscam" className="ds-case-btn">
                 See diagrams &amp; deep dive <span aria-hidden="true">→</span>
