@@ -55,7 +55,7 @@ export function ScanScamDeepDive() {
 
         <EscalationFlowDiagram />
 
-        <div className="ds-bhead" style={{ marginTop: "1.5rem" }}>
+        <div className="ds-bhead ds-compare-head">
           <p className="ds-eyebrow">Comparison · Why 3 tiers &amp; adaptive checkpoints beat single-model rules</p>
         </div>
 
@@ -97,7 +97,7 @@ export function ScanScamDeepDive() {
           </div>
         </div>
 
-        <table style={{ marginTop: "1rem" }}>
+        <table>
           <thead>
             <tr>
               <th>Checkpoint schedule (oracle Tier 2)</th>
