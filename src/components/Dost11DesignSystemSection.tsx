@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BrokenUiFixesGrid } from "./dost11/BrokenUiFixesGrid";
 
 export function Dost11DesignSystemSection() {
   return (
@@ -103,8 +102,10 @@ export function Dost11DesignSystemSection() {
             </div>
 
             <h4>Small things that were quietly broken</h4>
-            <p>Nothing dramatic. Just the kind of inconsistency users feel before they can name it.</p>
-            <BrokenUiFixesGrid />
+            <p>
+              Buttons that couldn&apos;t agree on a height, two focus rings at once, a close target you had to aim for,
+              and status colours that washed out. The before/after examples are on the case study.
+            </p>
 
             <h4>Migrating 666 grays without breaking things</h4>
             <p>
@@ -160,11 +161,11 @@ export function Dost11DesignSystemSection() {
 
             <div className="ds-case-cta">
               <div className="ds-case-cta-copy">
-                <b>Curious about the colours?</b>
-                <span>The light and dark palettes, and how the theme holds together.</span>
+                <b>Want the before/after examples?</b>
+                <span>UI fixes, the light and dark palettes, and how the theme holds together.</span>
               </div>
               <Link href="/work/dost11-design-system" className="ds-case-btn">
-                See the palette <span aria-hidden="true">→</span>
+                See the case study <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
